@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('permissions', function (Blueprint $table) {
             $table->id();
             $table->text('name')->unique('permissions_name_key');
+            $table->text('module');
+            $table->text('description')->nullable();
         });
     }
 

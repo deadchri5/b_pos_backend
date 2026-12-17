@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::table('user_permissions', function (Blueprint $table) {
             $table->foreign(['permission_id'], 'user_permissions_permission_id_fkey')->references(['id'])->on('permissions')->onUpdate('no action')->onDelete('no action');
-            $table->foreign(['user_id'], 'user_permissions_user_id_fkey')->references(['id'])->on('users_pv')->onUpdate('no action')->onDelete('no action');
+            $table->foreign(['user_id'], 'user_permissions_user_id_fkey')->references(['id'])->on('users_pv')->onUpdate('no action')->onDelete('cascade');
+            $table->foreign(['granted_by'], 'user_permissions_granted_by_fkey')->references(['id'])->on('users_pv')->onUpdate('no action')->onDelete('set null');
         });
     }
 
@@ -25,6 +26,7 @@ return new class extends Migration
         Schema::table('user_permissions', function (Blueprint $table) {
             $table->dropForeign('user_permissions_permission_id_fkey');
             $table->dropForeign('user_permissions_user_id_fkey');
+            $table->dropForeign('user_permissions_granted_by_fkey');
         });
     }
 };

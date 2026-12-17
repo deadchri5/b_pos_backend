@@ -2,16 +2,30 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
-use Database\Factories\UserFactory;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * Modelo de autenticación (Sanctum) sobre la tabla users_pv.
+ */
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, Notifiable, SoftDeletes;
+
+    protected $table = 'users_pv';
+
+    /**
+     * Columna donde se guarda el hash de la contraseña.
+    protected $authPasswordName = 'password_hash';
+
+    /**
+     * users_pv no tiene columna remember_token: se desactiva.
+     */
+    protected $rememberTokenName = '';
+
+    protected $authPasswordName = 'password_hash';
 
     /**
      * The attributes that are mass assignable.
@@ -19,9 +33,16 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'username',
+        'password_hash',
         'email',
-        'password',
+        'first_name',
+        'last_name',
+        'phone',
+        'address',
+        'image_url',
+        'is_active',
+        'last_login_at',
     ];
 
     /**
@@ -30,8 +51,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+        'password_hash',
     ];
 
     /**
@@ -42,8 +62,9 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password_hash' => 'hashed',
+            'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
     }
 }

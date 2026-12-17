@@ -18,7 +18,7 @@ return new class extends Migration
             $table->text('name');
             $table->text('description')->nullable();
             $table->decimal('price', 10, 2);
-            $table->bigInteger('upc');
+            $table->text('upc')->unique();
             $table->bigInteger('provider_id')->nullable();
             $table->text('image_url')->nullable();
             $table->bigInteger('category_id')->nullable();

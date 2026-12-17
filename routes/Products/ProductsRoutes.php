@@ -11,6 +11,8 @@ Route::get('/', [GetProducts::class, 'getProducts']);
 
 Route::get('/details/{sku}', [GetProducts::class, 'getProduct']);
 
+Route::get('/upc/{upc}', [GetProducts::class, 'getProductByUpc']);
+
 Route::get('/units', [GetProducts::class, 'getUnits']);
 
 /**

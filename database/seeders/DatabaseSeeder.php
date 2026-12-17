@@ -36,6 +36,8 @@ class DatabaseSeeder extends Seeder
         $this->call(Brands::class);
 
         $this->call(Providers::class);
+
+        $this->call(ProviderContacts::class);
         
         $this->call(Categories::class);
 
@@ -48,6 +50,11 @@ class DatabaseSeeder extends Seeder
         $this->call(Permissions::class);
 
         $this->call(Clients::class);
+
+        // Requieren categorías, marcas, proveedores, unidades y almacenes
+        $this->call(Products::class);
+
+        $this->call(Promotions::class);
 
     }
 }

@@ -15,6 +15,10 @@ return new class extends Migration
             $table->id();
             $table->bigInteger('user_id');
             $table->bigInteger('permission_id');
+            $table->bigInteger('granted_by')->nullable();
+            $table->timestamps();
+
+            $table->unique(['user_id', 'permission_id'], 'user_permissions_user_permission_key');
         });
     }
 

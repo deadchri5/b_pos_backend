@@ -62,7 +62,21 @@ class PaymentMethods extends Seeder
                 'key' => 'SF',
                 'created_at' => now(),
                 'updated_at' => now(),
-            ]
+            ],
+            [
+                'name' => 'Debit Card',
+                'description' => 'Pago con tarjeta de débito.',
+                'key' => 'TD',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Food Vouchers',
+                'description' => 'Pago con vales de despensa (Sí Vale, Edenred, etc.).',
+                'key' => 'VD',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }

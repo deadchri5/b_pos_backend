@@ -183,7 +183,7 @@ class Categories extends Seeder
             ],
             [
                 'name' => 'Pasta',
-                'code' => 'PAS',
+                'code' => 'PST',
                 'description' => 'Pastas y fideos',
                 'departament_id' => 5,
             ],
@@ -243,7 +243,7 @@ class Categories extends Seeder
             ],
             [
                 'name' => 'Cereal',
-                'code' => 'CER',
+                'code' => 'CRL',
                 'description' => 'Cereales para desayuno',
                 'departament_id' => 6,
             ],
@@ -303,7 +303,7 @@ class Categories extends Seeder
             ],
             [
                 'name' => 'Cerdo',
-                'code' => 'CER',
+                'code' => 'CDO',
                 'description' => 'Carne de cerdo',
                 'departament_id' => 7,
             ],
@@ -444,6 +444,18 @@ class Categories extends Seeder
                 'code' => 'CUR',
                 'description' => 'Vendajes y primeros auxilios',
                 'departament_id' => 12,
+            ],
+            [
+                'name' => 'Chiles y Enlatados',
+                'code' => 'ENL',
+                'description' => 'Chiles en lata, verduras y conservas',
+                'departament_id' => 5,
+            ],
+            [
+                'name' => 'Hielo',
+                'code' => 'HLO',
+                'description' => 'Bolsas de hielo',
+                'departament_id' => 9,
             ],
         ]);
 

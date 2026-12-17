@@ -77,5 +77,9 @@ class Departments extends Seeder
                 ],
             ]
         );
+
+        // Como se insertan ids fijos, se ajusta la secuencia de PostgreSQL
+        // para que los departamentos creados desde la app no choquen con ellos.
+        DB::statement("SELECT setval(pg_get_serial_sequence('departments', 'id'), (SELECT MAX(id) FROM departments))");
     }
 }

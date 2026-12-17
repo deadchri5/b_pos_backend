@@ -3,9 +3,12 @@
 namespace App\Models\User;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Users_pv extends Model
 {
+    use SoftDeletes;
+
     /**
      * name of the database
      */
@@ -29,9 +32,22 @@ class Users_pv extends Model
         'username',
         'password_hash',
         'email',
+        'first_name',
+        'last_name',
+        'phone',
+        'address',
         'image_url',
+        'is_active',
+        'last_login_at',
         'created_at',
         'updated_at'
+    ];
+
+    protected $hidden = ['password_hash'];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+        'last_login_at' => 'datetime',
     ];
 
 }
