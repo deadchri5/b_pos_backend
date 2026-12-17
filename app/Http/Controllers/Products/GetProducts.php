@@ -25,16 +25,18 @@ class GetProducts extends Controller
         if ($request->query('unit')) {
             $relations[] = 'unit';
         }
+        $warehouseId = (int) $request->query('warehouse_id', 1);
         if ($request->query('stock')) {
-            $relations[] = 'stocks';
+            // solo el stock del almacén pedido, el front lee stocks[0]
+            $relations['stocks'] = fn ($query) => $query->where('warehouse_id', $warehouseId);
         }
 
         try {
             $products = Product::where('status', 'AC')
                 ->with($relations)
-                ->when($request->query('stock'), function ($query) {
-                    $query->whereHas('stocks', function ($query) {
-                        $query->where('warehouse_id', 1); // implementar lógica para obtener el almacén predilecto del usuario
+                ->when($request->query('stock'), function ($query) use ($warehouseId) {
+                    $query->whereHas('stocks', function ($query) use ($warehouseId) {
+                        $query->where('warehouse_id', $warehouseId);
                         $query->where('current_stock', '>', 0);
                     });
                 })

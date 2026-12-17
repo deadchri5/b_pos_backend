@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             ->group(__DIR__.'/../routes/Providers/ProviderRoutes.php');
             Route::prefix('brands')
             ->group(__DIR__.'/../routes/Brands/BrandsRoutes.php');
-            Route::prefix('business')
+            Route::middleware('api')->prefix('business')
             ->group(__DIR__.'/../routes/Business/BusinessRoutes.php');
             Route::prefix('warehouse')
             ->group(__DIR__.'/../routes/Warehouse/WarehouseRoutes.php');

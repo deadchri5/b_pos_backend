@@ -6,7 +6,10 @@ use App\Http\Controllers\Business\SellOrder;
 
 // Ruta para generar venta
 
-Route::post('/sell', [SellOrder::class, 'sell']);
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/sell', [SellOrder::class, 'sell']);
+});
+
 
 // Get the most recent sell orders
 Route::get('/sell', [SellOrder::class, 'getRecentSales']);

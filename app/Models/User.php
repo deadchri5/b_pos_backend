@@ -43,6 +43,7 @@ class User extends Authenticatable
         'image_url',
         'is_active',
         'last_login_at',
+        'warehouse_id'
     ];
 
     /**

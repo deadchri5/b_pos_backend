@@ -18,6 +18,14 @@ class SellOrder extends Controller
     public function sell(Request $request)
     {
 
+        $usr_id = $request->user()->id;
+        if (!$usr_id) {
+            return response()->json([
+                'message' => 'No se encontro el usuario.',
+                'status'  => 'error'
+            ], 400);
+        }
+
         // get the products array from json body
         $products = $request->input('products');
         $warehouse_id = $request->input('warehouse_id');
@@ -45,11 +53,12 @@ class SellOrder extends Controller
         // call the stored procedure to register the sale
 
         try {
-            DB::statement('CALL registrar_venta(?::jsonb, ?, ?, ?)', [
+            DB::statement('CALL registrar_venta(?::jsonb, ?, ?, ?, ?)', [
                 $products_json,
                 $warehouse_id,
                 $payment_method,
-                $client_id
+                $client_id,
+                $usr_id
             ]);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Error al registrar la venta: '.$e->getMessage(), 'status' => 'error'], 500);
