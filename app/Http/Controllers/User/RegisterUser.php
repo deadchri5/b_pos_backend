@@ -31,6 +31,7 @@ class RegisterUser extends Controller
         foreach($permisos as $permiso) {
             if (in_array(mb_strtoupper($permiso), self::PERMISOS)) {
                 $permission = true;
+                break;
             }
         }
 
