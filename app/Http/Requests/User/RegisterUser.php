@@ -23,9 +23,16 @@ class RegisterUser extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => 'required|string|max:255|unique:users_pv,username',
+            'username' => 'required|string|max:255|unique:users_pv,username',
             'email' => 'required|string|email|max:255|unique:users_pv,email',
             'password' => 'required|string|min:8|confirmed',
+            'first_name' => 'nullable|string|max:255',
+            'last_name' => 'nullable|string|max:255',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string|max:255',
+            'image_url' => 'nullable|url|max:2048',
+            'is_active' => 'sometimes|boolean',
+            'warehouse_id' => 'nullable|integer|exists:warehouses,id',
         ];
     }
 

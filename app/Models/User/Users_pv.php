@@ -38,6 +38,7 @@ class Users_pv extends Model
         'address',
         'image_url',
         'is_active',
+        'warehouse_id',
         'last_login_at',
         'created_at',
         'updated_at'

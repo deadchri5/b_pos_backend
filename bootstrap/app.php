@@ -13,7 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         health: '/up',
         then: function (): void {
-            Route::prefix('user')
+            Route::middleware('api')->prefix('user')
             ->group(__DIR__.'/../routes/User/UserRoutes.php');
             Route::prefix('products')
             ->group(__DIR__.'/../routes/Products/ProductsRoutes.php');
